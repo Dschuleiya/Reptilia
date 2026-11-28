@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Reptilia – Feedback</title>
+<title>Reptilia – Feedback (8.1)</title>
 <style>
 :root{--bg:#0d1a14;--card:#15271e;--line:rgba(255,255,255,.1);--tx:#e8f2ec;--mut:#9db3a6;--acc:#5ee08f;--acc2:#ffc23d}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -61,33 +61,41 @@ const FEAT=['Nicht entdeckt','Nicht genutzt','Unklar','Okay','Super'];
 const Q=[
  {id:'intro',type:'intro'},
  {sec:'Allgemein',id:'name',type:'text',short:true,t:'Wie heißt du?',s:'Damit ich weiß, von wem das Feedback ist. Freiwillig.'},
- {sec:'Allgemein',id:'version',type:'text',short:true,t:'Welche Spielversion hast du gespielt?',s:'Steht im Spiel unter Menü ☰ ganz unten, z. B. „6.6“. Wenn du mehrere gespielt hast: die neueste.'},
+ {sec:'Allgemein',id:'version',type:'text',short:true,t:'Welche Spielversion hast du gespielt?',s:'Steht im Spiel unter Menü ☰ ganz unten, z. B. „8.1“. Wenn du mehrere gespielt hast: die neueste.'},
  {sec:'Allgemein',id:'geraet',type:'multi',t:'Worauf hast du gespielt?',o:['Android-Handy','iPhone','Tablet','PC / Laptop']},
  {sec:'Allgemein',id:'dauer',type:'single',t:'Wie lange hast du ungefähr gespielt?',s:'Insgesamt, über alle Tage.',o:['Unter 30 Minuten','30 Minuten bis 2 Stunden','2 bis 5 Stunden','Mehr als 5 Stunden']},
  {sec:'Allgemein',id:'level',type:'text',short:true,num:true,t:'Welches Spieler-Level hast du erreicht?',s:'Steht oben links neben dem Logo.'},
  {sec:'Allgemein',id:'eindruck',type:'scale',t:'Wie sehr stimmst du zu?',s:'1 = gar nicht · 5 = voll und ganz',items:['Das Spiel macht mir Spaß.','Der Einstieg war leicht verständlich.','Ich wusste meistens, was ich als Nächstes tun kann.','Die Vererbung (dominant / rezessiv / het) habe ich verstanden.','Das Spieltempo (Brut- und Wachstumszeiten) passt.','Gold und Preise sind fair ausbalanciert.','Ich möchte weiterspielen.']},
  {sec:'Allgemein',id:'best',type:'text',t:'Was hat dir am besten gefallen?'},
  {sec:'Fehler & Probleme',id:'probleme',type:'multi',t:'Was davon ist dir passiert?',s:'Alles Zutreffende antippen – auch Kleinigkeiten.',o:['Ein Fehler / etwas hat nicht reagiert oder falsch funktioniert','Das Spiel hing, ruckelte oder war leer','Der Spielstand war weg oder unvollständig','Ich bin stecken geblieben und wusste nicht weiter','Ich hatte kein Gold mehr und kam nicht voran','Texte waren unklar, zu lang oder kompliziert','Etwas war zu klein, abgeschnitten oder schwer zu tippen','Nichts davon'],none:'Nichts davon'},
- {sec:'Fehler & Probleme',id:'wo',type:'multi',t:'Wo ist das passiert?',s:'Überspringen, wenn nichts passiert ist.',o:['Terrarium','Zucht / Inkubator','Schlupf-Anzeige','Markt / Aufträge','Messe','Saison','Atlas','Erfolge','Wiki / Hilfe','Menü'],skipIf:a=>!a.probleme||!a.probleme.length||a.probleme.includes('Nichts davon')},
+ {sec:'Fehler & Probleme',id:'wo',type:'multi',t:'Wo ist das passiert?',s:'Überspringen, wenn nichts passiert ist.',o:['Terrarium','Zucht / Inkubator','Schlupf-Anzeige','Markt / Aufträge','Messe','Saison','Atlas','Erfolge','Meisterstücke','Wiki / Hilfe','Alfred / Anrufe','Postfach','Geschenk-Code','Menü','Tutorial'],skipIf:a=>!a.probleme||!a.probleme.length||a.probleme.includes('Nichts davon')},
  {sec:'Fehler & Probleme',id:'fehlertext',type:'text',t:'Was genau ist passiert?',s:'Was hast du getan, was hast du erwartet, was kam stattdessen? Screenshots kannst du gern separat schicken.',skipIf:a=>!a.probleme||!a.probleme.length||a.probleme.includes('Nichts davon')},
  {sec:'Fehler & Probleme',id:'unklar',type:'text',t:'Welche Begriffe oder Erklärungen waren unklar?',s:'z. B. „het“, „Qualität“, „Test-Verpaarung“ oder ein bestimmter Button.'},
- {sec:'Spielfunktionen',id:'features',type:'feat',t:'Welche Funktionen hast du genutzt?',s:'Pro Zeile ein Tipp. „Unklar“ = genutzt, aber nicht richtig verstanden.',items:['Aufträge','Markt / Kaufen & Verkaufen','Messe','Zuchtsaison','Zuchtberater','Het-Test-Verpaarung','DNA-Test','Persönliches Zuchtziel','Stammbaum','Qualität (Sterne) / Linienzucht','Atlas (Sammlung)','Erfolge','Geheime Erfolge & Hinweise','Genetik-Wiki','Zugelaufene Tiere / Tierheim','Favoriten, Filter & Sortierung','Terrarien ausbauen']},
+ {sec:'Spielfunktionen',id:'features',type:'feat',t:'Welche Funktionen hast du genutzt?',s:'Pro Zeile ein Tipp. „Unklar“ = genutzt, aber nicht richtig verstanden.',items:['Aufträge','Markt / Kaufen & Verkaufen','Messe','Zuchtsaison','Zuchtberater','Het-Test-Verpaarung','DNA-Test','Persönliches Zuchtziel','Stammbaum','Qualität (Sterne) / Linienzucht','Atlas (Sammlung)','Erfolge','Geheime Erfolge & Hinweise','Genetik-Wiki','Zugelaufene Tiere / Tierheim','Favoriten, Filter & Sortierung','Terrarien ausbauen','Anrufe von Alfred (📞)','Postfach','Alfreds Wette („Erst tippen“)','Lern-Aufträge (sicher het / reinerbig)','Meisterstücke & Titel','Tier verschenken (Geschenk-Code)','Geschenk-Code einlösen','Tierwohl-Hinweise (⚠️)']},
  {sec:'Spielfunktionen',id:'arten',type:'single',t:'Wie viele Tierarten hast du freigeschaltet?',o:['1','2','3','4']},
  {sec:'Spielfunktionen',id:'vermissen',type:'text',short:true,t:'Welche Funktion würdest du am wenigsten vermissen?'},
+ {sec:'Neu seit Version 7.9',id:'neu',type:'scale',t:'Wie sehr stimmst du zu?',s:'Nur bewerten, was du kennst – den Rest leer lassen. 1 = gar nicht · 5 = voll und ganz',items:['Dass Alfred „klingelt“, statt sich selbst zu öffnen, finde ich angenehm.','Ich wusste immer, was mir Alfred mitteilen will.','Alfreds Wette („Erst tippen“) hilft mir, die Vererbung zu verstehen.','Die Lern-Aufträge (sicher het / reinerbig) waren verständlich.','Die Meisterstücke motivieren mich.','Die Tierwohl-Hinweise bei Spider, Enigma und Super Snow sind passend formuliert.','Die Punkte bei der Messe „Schönster …“ kann ich nachvollziehen.','Der Geschenk-Code war einfach zu benutzen.']},
+ {sec:'Neu seit Version 7.9',id:'freischalt',type:'single',t:'Wie lange hat es gedauert, die nächste Tierart freizuschalten?',s:'Königspython bei 12, Schildkröte bei 14, Kornnatter bei 16 von 24 Morphs.',o:['Zu schnell','Genau richtig','Etwas zu lang','Viel zu lang','Noch keine neue Art geschafft']},
+ {sec:'Neu seit Version 7.9',id:'messe',type:'single',t:'Wie lief es bei der Messe „Schönster …“?',s:'Bronze ab 60, Silber ab 80, Gold ab 95 Punkten.',o:['Medaillen gut erreichbar','Schwer, aber machbar','Kaum eine Chance auf eine Medaille','Nicht mitgemacht']},
+ {sec:'Neu seit Version 7.9',id:'haendler',type:'single',t:'Händler-Tiere bringen bei Aufträgen nur noch ihren Marktwert. Wie findest du das?',o:['Fair – eigene Zucht soll sich lohnen','Okay','Zu streng','Nicht bemerkt']},
+ {sec:'Neu seit Version 7.9',id:'tierwohl',type:'single',t:'Wie wirkten die Tierwohl-Hinweise (Qualzucht) auf dich?',o:['Gut und wichtig','Okay','Zu belehrend','Zu wenig erklärt','Nicht gesehen']},
+ {sec:'Neu seit Version 7.9',id:'lohn',type:'single',t:'Lohnen sich Wette, Lern-Aufträge und Meisterstücke?',s:'Bonus, Aufschlag und Belohnungen zusammen betrachtet.',o:['Zu wenig Belohnung','Passt','Zu viel – zu leicht verdient','Nicht genug ausprobiert']},
+ {sec:'Neu seit Version 7.9',id:'geschenk',type:'single',t:'Hast du ein Tier verschenkt oder bekommen?',o:['Verschenkt und bekommen','Nur verschenkt','Nur bekommen','Nein, aber ich möchte','Nein, interessiert mich nicht']},
+ {sec:'Neu seit Version 7.9',id:'neutext',type:'text',t:'Was fällt dir zu den neuen Funktionen noch ein?',s:'Was war unklar, was fehlt, was nervt?'},
  {sec:'Grafik & Sound',id:'grafik',type:'scale',t:'Wie sehr stimmst du zu?',s:'1 = gar nicht · 5 = voll und ganz',items:['Die Tiere sehen schön aus.','Ich erkenne die Morphs gut auseinander.','Ich sehe den Unterschied zwischen hoher und niedriger Qualität.','Die Bedienung ist übersichtlich.','Der Schlupf-Moment ist spannend.']},
  {sec:'Grafik & Sound',id:'sound',type:'single',t:'Wie findest du die Soundeffekte?',o:['Passen gut','Nerven mit der Zeit','Zu leise / zu laut','Hatte den Sound aus','Nicht bemerkt']},
  {sec:'Grafik & Sound',id:'optik',type:'text',t:'Was sollte optisch oder akustisch anders sein?'},
- {sec:'Ziele & Motivation',id:'antrieb',type:'multi',max:3,t:'Was hat dich am meisten angetrieben?',s:'Bis zu 3 auswählen.',o:['Neue Morphs entdecken, Atlas füllen','Seltene Mutationen','Tiere mit möglichst vielen Sternen züchten','Gold verdienen, Terrarien ausbauen','Erfolge (auch geheime) freischalten','Messe-Medaillen und Saison-Belohnungen','Ein Lieblingstier / Traum-Morph','Die Genetik verstehen und knobeln']},
+ {sec:'Ziele & Motivation',id:'antrieb',type:'multi',max:3,t:'Was hat dich am meisten angetrieben?',s:'Bis zu 3 auswählen.',o:['Neue Morphs entdecken, Atlas füllen','Seltene Mutationen','Tiere mit möglichst vielen Sternen züchten','Gold verdienen, Terrarien ausbauen','Erfolge (auch geheime) freischalten','Messe-Medaillen und Saison-Belohnungen','Ein Lieblingstier / Traum-Morph','Die Genetik verstehen und knobeln','Meisterstücke und Titel','Alfreds Wette richtig tippen','Tiere an Freunde verschenken']},
  {sec:'Ziele & Motivation',id:'ziel',type:'text',short:true,t:'Welches Ziel hast du dir selbst gesetzt?',s:'z. B. ein bestimmter Morph oder Erfolg.'},
  {sec:'Ziele & Motivation',id:'stopp',type:'single',t:'Warum hast du (vorerst) aufgehört?',o:['Ich spiele noch','Keine Zeit','Zu langsam / zu viel Warten','Wusste nicht weiter','Wurde eintönig','Anderer Grund']},
- {sec:'Verbesserungen',id:'wuensche',type:'multi',t:'Was würdest du dir wünschen?',s:'Alles, was dich reizt.',o:['Mit Freunden per Code vernetzen','Tiere tauschen, verschenken oder zur Paarung ausleihen','Ranglisten (Saison, Atlas, Messe)','Als App auf dem Handy installieren','Spielstand online, auf mehreren Geräten','Mehr Tierarten','Terrarien einrichten / dekorieren','Besseres Tutorial für den Einstieg','Kürzere Wartezeiten','Längere, anspruchsvollere Ziele']},
+ {sec:'Verbesserungen',id:'wuensche',type:'multi',t:'Was würdest du dir wünschen?',s:'Alles, was dich reizt.',o:['Mit Freunden per Code vernetzen','Tiere tauschen oder zur Paarung ausleihen','Ranglisten (Saison, Atlas, Messe)','Als App auf dem Handy installieren','Spielstand online, auf mehreren Geräten','Mehr Tierarten','Terrarien einrichten / dekorieren','Besseres Tutorial für den Einstieg','Kürzere Wartezeiten','Längere, anspruchsvollere Ziele']},
  {sec:'Verbesserungen',id:'klein',type:'text',t:'Kleine Dinge',s:'Was nervt, was sollte anders benannt, verschoben oder vereinfacht werden?'},
  {sec:'Verbesserungen',id:'gross',type:'text',t:'Große Dinge',s:'Wenn du eine Sache am Spiel ändern oder hinzufügen dürftest – was wäre das?'},
  {sec:'Verbesserungen',id:'nps',type:'nps',t:'Wie wahrscheinlich würdest du Reptilia einem Freund empfehlen?',s:'0 = gar nicht · 10 = auf jeden Fall'},
  {sec:'Verbesserungen',id:'sonst',type:'text',t:'Sonst noch etwas?'},
  {id:'done',type:'done'}
 ];
-const KEY='reptilia_feedback_v1';
+const KEY='reptilia_feedback_v2'; /* v2: neue Fragen – alte Zwischenstände passen nicht mehr */
 let A={},cur=0;
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d){A=d.A||{};cur=d.cur||0}}catch(e){}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({A,cur}))}catch(e){}};
